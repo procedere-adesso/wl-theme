@@ -31,10 +31,14 @@
                 <div class="wl-note">{{.Content}}</div>
                 {{ with .Params.core }}
                 <p>Kernkompetenzen</p>
+                {{ if reflect.IsSlice . }}
                 <ul>{{range .}}
                     <li>{{.}}</li>
                     {{end}}
                 </ul>
+                {{ else }}
+                <div class="wl-core">{{ $.RenderString (dict "display" "block") . }}</div>
+                {{ end }}
                 {{ end }}
                 {{ with .Params.edu }}
                 <p>Qualifikationen</p>
